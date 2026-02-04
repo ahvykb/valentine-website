@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sochit ❤️ Akriti</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle, #1a1a1a, #000);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Heading */
+h1 {
+    margin-top: 20px;
+    font-size: 38px;
+    color: #ff4d6d;
+}
+
+.names {
+    font-size: 22px;
+    color: #ffb3c6;
+    margin-bottom: 15px;
+}
+
+/* Typing text */
+#typing {
+    font-size: 22px;
+    padding: 0 20px;
+    min-height: 90px;
+}
+
+/* Button */
+button {
+    background: linear-gradient(45deg, #ff4d6d, #ff1e56);
+    border: none;
+    color: white;
+    padding: 14px 30px;
+    font-size: 20px;
+    border-radius: 40px;
+    cursor: pointer;
+    margin: 25px 0;
+    box-shadow: 0 0 15px rgba(255,77,109,0.6);
+}
+
+/* Instagram-style vertical gallery */
+.gallery {
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+}
+
+.story {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    scroll-snap-align: start;
+}
+
+.story img {
+    width: 90%;
+    max-height: 85%;
+    border-radius: 25px;
+    box-shadow: 0 0 25px rgba(255,77,109,0.5);
+}
+
+/* Popup */
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.popup-box {
+    background: #111;
+    border-radius: 25px;
+    padding: 30px;
+    width: 85%;
+    max-width: 400px;
+    box-shadow: 0 0 30px #ff4d6d;
+}
+
+.popup-box h2 {
+    color: #ff4d6d;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 24px;
+    animation: float 6s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy Valentine’s Day ❤️</h1>
+<div class="names">Sochit ❤️ Akriti</div>
+
+<div id="typing"></div>
+
+<button onclick="startLove()">💍 Will You Be Mine?</button>
+
+<!-- Gallery -->
+<div class="gallery" id="gallery">
+    <div class="story"><img src="images/1.jpg"></div>
+    <div class="story"><img src="images/2.jpg"></div>
+    <div class="story"><img src="images/3.jpg"></div>
+    <div class="story"><img src="images/4.jpg"></div>
+    <div class="story"><img src="images/5.jpg"></div>
+    <div class="story"><img src="images/6.jpg"></div>
+    <div class="story"><img src="images/7.jpg"></div>
+    <div class="story"><img src="images/8.jpg"></div>
+    <div class="story"><img src="images/9.jpg"></div>
+    <div class="story"><img src="images/10.jpg"></div>
+    <div class="story"><img src="images/11.jpg"></div>
+    <div class="story"><img src="images/12.jpg"></div>
+    <div class="story"><img src="images/13.jpg"></div>
+    <div class="story"><img src="images/14.jpg"></div>
+    <div class="story"><img src="images/15.jpg"></div>
+</div>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+    <div class="popup-box">
+        <h2>My Love ❤️</h2>
+        <p>
+            Every smile of yours is my favorite moment.  
+            I don’t want perfect days — I want every day with you.
+        </p>
+        <p><strong>Will you be mine forever? 💍</strong></p>
+        <button onclick="closePopup()">Yes ❤️</button>
+    </div>
+</div>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Typing effect
+const text =
+"I choose you, Akriti ❤️ Today, tomorrow, and every lifetime.";
+let i = 0;
+
+function typingEffect() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typingEffect, 70);
+    }
+}
+typingEffect();
+
+// Popup + music start (fixes autoplay issue)
+function startLove() {
+    document.getElementById("popup").style.display = "flex";
+    document.getElementById("bgMusic").play();
+}
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+
+// Floating hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 25 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 300);
+
+// Auto-scroll (5 seconds per photo — SAME AS BEFORE)
+const gallery = document.getElementById("gallery");
+let scrollPos = 0;
+
+setInterval(() => {
+    scrollPos += window.innerHeight;
+    if (scrollPos >= gallery.scrollHeight) scrollPos = 0;
+    gallery.scrollTo({ top: scrollPos, behavior: "smooth" });
+}, 5000);
+</script>
+
+</body>
+</html>
